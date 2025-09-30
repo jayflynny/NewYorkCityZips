@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser() # Setting the arguements
     parser.add_argument("-i", "--input", required=True)
     parser.add_argument("-s", "--start", required=True)  # YYYY-MM-DD
     parser.add_argument("-e", "--end", required=True)    # YYYY-MM-DD
@@ -19,7 +19,7 @@ def main():
     start = datetime.strptime(args.start, "%Y-%m-%d").date()
     end   = datetime.strptime(args.end, "%Y-%m-%d").date()
 
-    counts = defaultdict(int)
+    counts = defaultdict(int) # Dictionary to count the complaints
 
     with open(args.input, newline="", encoding="utf-8") as f:
         rdr = csv.DictReader(f)
